@@ -63,7 +63,7 @@ export class Bear2bkImporter extends FormatImporter {
 							if (assetMatches.length > 0) {
 								for (const match of assetMatches) {
 									const [ fullMatch, linkPath ] = match;
-									const assetPath = path.join(parent, linkPath);
+									let assetPath = path.join(parent, decodeURI(linkPath));
 									let replacementPath = await this.getAttachmentStoragePath(assetPath);
 
 									// Don't allow spaces in the file name.
@@ -156,7 +156,9 @@ export class Bear2bkImporter extends FormatImporter {
 		}
 
 		const usedPaths = Object.values(this.attachmentMap);
-		const outputPath = await this.getAvailablePathForAttachment(normalizedPath, usedPaths);
+		let outputPath = await this.getAvailablePathForAttachment(normalizedPath, usedPaths);
+		// Colons are not allowed in Obsidian file paths.
+		outputPath = outputPath.replace(/:/g, '');
 		this.attachmentMap[normalizedPath] = outputPath;
 		return outputPath;
 	}

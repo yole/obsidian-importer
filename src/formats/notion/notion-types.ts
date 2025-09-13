@@ -33,6 +33,8 @@ export type YamlProperty = {
 	title: string;
 };
 
+export type FormatTagName = 'strong' | 'em' | 'mark' | 'del' | string;
+
 export type NotionLink =
 	{
 		type: 'relation';
@@ -43,6 +45,12 @@ export type NotionLink =
 	{
 		type: 'attachment';
 		path: string;
+		a: HTMLAnchorElement;
+	}
+	|
+	{
+		type: 'toc-item';
+		id: string;
 		a: HTMLAnchorElement;
 	};
 
